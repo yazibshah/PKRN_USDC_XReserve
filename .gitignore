@@ -1,0 +1,5 @@
+# Ignore lib/openzeppline folder
+lib/openzeppline/
+
+# Ignore environment variable file
+.env
