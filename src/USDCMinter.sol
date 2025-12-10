@@ -36,7 +36,7 @@ contract USDPMinter is ReentrancyGuard {
             revert("Transfer failed");
         }
         
-        (bool successWithdraw,) = vault.call(abi.encodeWithSignature("withdraw(address,uint256)", msg.sender, usdpAmount));
+        (bool successWithdraw, bytes memory data) = vault.call(abi.encodeWithSignature("withdraw(address,uint256)", msg.sender, usdpAmount));
         require(successWithdraw, "Withdraw failed");
         emit Redeemed(msg.sender, usdpAmount, usdpAmount);
     }
